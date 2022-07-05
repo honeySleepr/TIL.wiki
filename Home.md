@@ -37,8 +37,143 @@
 ![AA564AA0-5FED-4313-AB46-7FC1B4901C5C](https://user-images.githubusercontent.com/92678400/177240643-644f81b9-520b-4c68-8aab-2245676a8478.png)
 
 ### GitHub Action
-[issue-tracker/action.yml at BE-deploy · honeySleepr/issue-tracker · GitHub](https://github.com/honeySleepr/issue-tracker/blob/BE-deploy/.github/workflows/action.yml)
-script가 길어서 따로 파일로 빼내는 방법이 나을 수 있을 것 같다.
+https://github.com/honeySleepr/issue-tracker/blob/BE-deploy/.github/workflows/action.yml<br>
+<details><summary>action.yml</summary>
+
+```
+name: GitHub workflow - Java with Gradle
+
+on:
+  push:
+    branches: [ "BE-deploy" ]
+
+permissions:
+  contents: read
+
+jobs:
+  job1:
+    name: 1. Build jar
+    runs-on: ubuntu-latest
+    # 기본 경로 지정 https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_iddefaultsrun
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      #     현재 커밋의 소스파일을 깃헙 서버로 가져온다
+      - name: Checkout to current branch
+        uses: actions/checkout@v3
+      #     깃헙 서버에 JDK11 설치
+      - name: Install JDK11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+
+      - name: Swap environment variables
+        working-directory: ./backend/src/main/resources
+        run: |
+          echo "${{ secrets.APPLICATION_YML }}" > ./application-prod.yml
+          echo "${{ secrets.AUTH_YML }}" > ./auth-prod.yml
+          echo "${{ secrets.AWS_YML }}" > ./aws.yml
+
+      #     깃헙에서 테스트가 돌아가게 하려면 어떻게 해야하지? 일단은 안돼서 build 대신 bootJar로 변경
+      - name: Build with Gradle
+        run: ./gradlew bootJar
+
+      - uses: actions/upload-artifact@v3
+        with:
+          name: jar_file
+          path: ./backend/build/libs
+
+
+  job2:
+    needs: job1
+    name: 2. Build & Push Docker Image
+    runs-on: ubuntu-latest
+
+    #     https://github.com/marketplace/actions/build-and-push-docker-images
+    steps:
+      - name: Checkout to current branch
+        uses: actions/checkout@v3
+
+      - name: Get artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: jar_file
+          path: ./backend/build/libs
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v3
+        with:
+          push: true
+          tags: gruzzimo/issue_tracker:latest
+          context: ./backend
+
+
+  job3:
+    needs: job2
+    name: 3. Deploy to AWS EC2
+    runs-on: ubuntu-latest
+    # 무중단 배포 적용
+    steps:
+      - name: executing remote ssh commands using ssh key
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.PUBLIC_EC2_IP }}
+          username: ubuntu
+          key: ${{ secrets.PUBLIC_EC2_SSH_KEY }}
+          script: |
+            CURRENT_PORT=$(curl -s http://localhost/port)
+            echo "@@@@@@@@@@@@@@@@@@@@@"
+            echo "CURRENT_PORT : $CURRENT_PORT"
+            echo "@@@@@@@@@@@@@@@@@@@@@"
+            
+            if [[ $CURRENT_PORT == 8080 ]]
+            then
+            IDLE_PORT=8081
+            elif [[ $CURRENT_PORT == 8081 ]]
+            then
+            IDLE_PORT=8080
+            else
+            echo "> 일치하는 Port가 없습니다"
+            echo "> 기본포트 8080을 할당합니다."
+            IDLE_PORT=8080
+            fi
+            echo "@@@@@@@@@@@@@@@@@@@@"
+            echo "IDLE_PORT = $IDLE_PORT"
+            echo "@@@@@@@@@@@@@@@@@@@@"
+            
+            RUNNING_CONTAINER=$(sudo docker ps -a -q)
+            sudo docker pull ${{ secrets.DOCKERHUB_USERNAME }}/issue_tracker:latest
+            CONTAINER_ID=$(sudo docker run -d -p "$IDLE_PORT":"$IDLE_PORT" -e PORT="$IDLE_PORT" -e PROFILE=prod ${{ secrets.DOCKERHUB_USERNAME }}/issue_tracker:latest)
+            
+            TIMER=10
+            while [[ $(sudo docker logs $CONTAINER_ID | grep "Started IssueTrackerApplication") == "" && TIMER -gt 0 ]];
+            do
+              sleep 5
+              echo "Waiting for Spring Boot.."
+              let "TIMER--"
+            done
+            
+            echo "set \$service_url http://127.0.0.1:$IDLE_PORT;" | sudo tee /etc/nginx/conf.d/service-url.inc
+            sudo systemctl reload nginx
+            
+            sudo docker stop $RUNNING_CONTAINER || true
+            sudo docker system prune -f
+```
+</details>
+
+script 파일로 뽑아내는 방법이 나으려나?
 
 
 ### Rolling? Blue-Green?
