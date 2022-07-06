@@ -1,5 +1,4 @@
 # TIL
-Today I Learned
 > 내가 매일 어떤 공부를 하고 있는지 스스로 파악하기 위해 기록한다.<br>그날 배운 것 또는 그날 한 일을 메모 형태로 간단히 적는다 <br>추후 학습 정리는 wiki page 또는 블로그에 정리한다
 <br>
 <details><summary>7월 4일(월)</summary>
