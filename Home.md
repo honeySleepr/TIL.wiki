@@ -1,7 +1,8 @@
 # TIL
-> 그날 배운 것은 메모 형태로 간단히 적고,<br> 추후 학습 정리는 wiki page에 추가하거나 블로그와 병행한다
+Today I Learned
+> 내가 매일 어떤 공부를 하고 있는지 스스로 파악하기 위해 기록한다.<br>그날 배운 것 또는 그날 한 일을 메모 형태로 간단히 적는다 <br>추후 학습 정리는 wiki page 또는 블로그에 정리한다
 <br>
-<details><summary>7월 4일</summary>
+<details><summary>7월 4일(월)</summary>
 
 ## `tee` 명령어
 * `echo "AAAAAA" > /etc/nginx/conf.d/service-url.inc`
@@ -186,3 +187,37 @@ script 파일로 뽑아내는 방법이 나으려나?
 
 출처 : [Infrastructure 무중단 배포의 2가지 방법 (Rolling Update, Blue-Green Update)](https://wonit.tistory.com/330)
 </details>
+
+
+<details><summary>7월 5일(화)</summary>
+
+## apt VS apt-get
+
+`apt-get`의 조금더 유저 친화적인 버전이 `apt` 이다
+	* 작동과 명령어들은 거의 같다.(install, remove, upgrade 등)
+	* 불필요한 정보들은 숨기고, 시각적인 효과(progress bar등)를 제공한다
+	* apt 에만 있고 apt-get에는 없는 명령어들이 있다(search 등)
+
+일반적으로는 `apt`를 사용하고, 
+script를 짤 때는 하위 호환성을 위해 `apt-get`을 쓰는걸 추천한다
+
+### update, upgrade
+`apt update` 는 신규 package 버전이 있으면 fetch 해온다
+`apt upgrade` 는 fetch 해온 버전을 설치한다.
+
+update & upgrade 를 통해 다운 받을 수 있는 package 리스트를 새로고침 해줘야 `apt install` 할 때 최신 버전을 받을 수 있다.
+
+## 알고리즘 문제풀이
+투 포인터를 활용하는 문제들을 풀었다.
+
+## 스프링 부트란?
+스프링 프레임워크와 다음 기능들을 함께 제공한다	
+	* Tomcat 웹서버를 내장하고 있다.
+	* 빌드에 필요한 라이브러리들을 알아서 구성해준다.
+	* 현재 스프링 프레임워크 버전과 호환되는 최신 버전의 외부 라이브러리를 자동으로 구성해준다
+	* 각종 설정들이 기본값으로 설정되어있다
+
+## 다형성
+* 클라이언트를 변경하지 않으면서, 서버의 구현 기능을 유연하게 변경할 수 있도록 하는 것
+* 
+> 내 말로 설명을 못하겠다. 그만큼 이해가 아직 부족한 것 같다.
