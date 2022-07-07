@@ -352,4 +352,96 @@ AppConfig가 공연 기획자 역할을 한다.
 ---
 ### 단위 테스트
 > 스프링이나 컨테이너의 도움 없이 순수하게 자바 코드로 하는 테스트
-<
+
+</details>
+
+<details><summary>7월 7일(목)</summary>
+
+### Stack vs Deque
+알고리즘을 풀다가 Stack을 사용하였는데 **SonarLint**가 Deque를 대신 쓰라고 알려줬다. 
+[image:172C87D1-C7E2-467C-BE87-9524E1153A23-23864-00000B145300A443/DFB702E1-A42C-41C8-98C6-52B90CEAFF50.png]
+
+이유를 찾아보니 Stack의 메서드들은 모두 synchronized 메서드라서 모든 작업에 Lock이 걸리게 되어 성능이 떨어지기 때문이라고 한다. [Java 의 Stack 대신 Deque](https://tecoble.techcourse.co.kr/post/2021-05-10-stack-vs-deque/)
+
+### 숫자인지 판별하기
+
+String 또는 char 값이 한자리 숫자인지 판별할 때는
+
+* String : `string.matches(“\\d”)`
+* char : `Character.isDigit(char)` 
+
+## BeanFactory 와 ApplicationContext
+
+> **BeanFactory** 인터페이스에 부가 기능을 더한 것이 **ApplicationContext** 인터페이스
+
+**BeanFactory** : 빈 조회하고 관리하는 걸 담당
+**ApplicationContext** : 빈팩토리의 기능을 모두 상속 받아서 제공함. 거기에 + 
+* 국제화 기능 : 한글파일, 영어 파일 등 나눠줌
+* 환경변수 : 개발 환경별 설정들을 처리해줌
+* 애플리케이션 이벤트
+* 편리한 리소스 조회
+
+등등 애플리케이션 개발 시 필요한 기능들도 제공. 그래서 BeanFactory를 이용할 일은 없고 ApplicationContext만 사용한다고 보면된다
+이를 **스프링 컨테이너**라고 한다
+
+### 상속관계의 Bean 조회
+> 부모타입으로 Bean 조회 시 자식타입이 전부 같이 조회된다
+
+## xml 설정
+* xml 기반의 설정은 요즘은 잘 안쓰이지만 여전히 쓰는데도 있으니 알아두자.
+* appConfig.java와 비교해보면 구조가 완전 똑같다
+* .java 파일이 아닌 파일은 전부 resources로 들어가면 된다
+
+## Bean 메타 정보 (BeanDefinition)
+> 건드릴 일은 거의 없지만 이런 것도 있다~ 정도만 알아두자
+
+* **scope** : 할당안되어있으면 **싱글톤** Bean이라는 뜻
+* **lazyInit** : default로 Bean들은 Bean컨테이너가 만들어질 때 등록이 된다. 
+lazyInit으로 설정하면 Bean을 실제로 사용하는 시점에 등록을 하게된다
+
+## 싱글톤 패턴
+```
+public class SingletonService {
+
+	private final static SingletonService instance = new SingletonService();
+
+	private SingletonService() {
+	}
+
+	public static SingletonService getInstance() {
+		return instance;
+	}
+}
+```
+* static 인스턴스 하나를 생성해놓고, 외부에서 `new`로 인스턴스를 새로 만들지 못하도록 **생성자를 private**으로 막는다
+* 인스턴스를 사용할 때는 `getInstance()` static 메서드를 호출하도록 한다
+ 
+**문제점**
+* 의존관계상 클라이언트가 구체 클래스에 의존한다(DIP 위반)
+* 테스트하기 어렵다
+* private 생성자로 자식 클래스를 만들기 어렵다
+-> 결론적으로 유연성이 떨어진다
+
+> 스프링은 객체들을 싱글톤으로 관리하면서 싱글톤 패턴의 단점들은 제거하였다.
+* 싱글톤 객체를 생성하고, static 메서드인 `getInstance()`를 통해 인스턴스를 꺼내는 과정 때문에 위의 문제점들이 생긴다. 
+* Bean 컨테이너가 이러한 작업들을 다 처리해주기 때문에 애플리케이션 입장에서는 Bean 객체를 꺼내 쓰기만 하면 되므로 위의 문제점들이 해결된다.
+
+### 싱글톤 방식의 주의점
+
+**무상태로 설계해야한다**
+* 특정 클라이언트에 의존적인 필드가 있으면 안된다
+* 가급적이면 읽기만 가능해야하고, 특정 클라이언트가 값을 변경할 수 있는 필드가 있으면 안된다
+* 스프링 빈의 필드에 **공유 변수**를 두면 안된다
+
+### CGLIBS
+
+@Bean 이 붙은 메서드마다 이미 스프링 빈이 존재하면 그 빈을 반환하고, 
+존재하지 않으면 해당 메서드를 호출해서 빈을 새로 생성한다.
+이렇게 싱글톤을 유지한다
+ 
+### @Configuration 을 안붙이고 @Bean만 붙여둔다면?
+
+CGLIBS가 적용되지 않아서
+싱글톤이 깨진다 (ie:  memberRepository 가 여러번 호출 된다)
+
+</details>
