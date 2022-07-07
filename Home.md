@@ -359,7 +359,8 @@ AppConfig가 공연 기획자 역할을 한다.
 
 ### Stack vs Deque
 알고리즘을 풀다가 Stack을 사용하였는데 **SonarLint**가 Deque를 대신 쓰라고 알려줬다. 
-[image:172C87D1-C7E2-467C-BE87-9524E1153A23-23864-00000B145300A443/DFB702E1-A42C-41C8-98C6-52B90CEAFF50.png]
+![DFB702E1-A42C-41C8-98C6-52B90CEAFF50](https://user-images.githubusercontent.com/92678400/177833585-b351b818-0d21-46f3-8a75-d371b0437b48.png)
+
 
 이유를 찾아보니 Stack의 메서드들은 모두 synchronized 메서드라서 모든 작업에 Lock이 걸리게 되어 성능이 떨어지기 때문이라고 한다. [Java 의 Stack 대신 Deque](https://tecoble.techcourse.co.kr/post/2021-05-10-stack-vs-deque/)
 
