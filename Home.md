@@ -357,6 +357,10 @@ AppConfig가 공연 기획자 역할을 한다.
 
 <details><summary>7월 7일(목)</summary>
 
+#### 오늘 한 일
+- 알고리즘 풀기
+- 스프링 핵심원리 기본편 강의 듣기
+
 ### Stack vs Deque
 알고리즘을 풀다가 Stack을 사용하였는데 **SonarLint**가 Deque를 대신 쓰라고 알려줬다. 
 ![DFB702E1-A42C-41C8-98C6-52B90CEAFF50](https://user-images.githubusercontent.com/92678400/177833585-b351b818-0d21-46f3-8a75-d371b0437b48.png)
