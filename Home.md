@@ -450,3 +450,70 @@ CGLIBS가 적용되지 않아서
 싱글톤이 깨진다 (ie:  memberRepository 가 여러번 호출 된다)
 
 </details>
+
+<details><summary>7월 9일(토) - ArrayDeque</summary>
+
+### ArrayDeque
+
+Stack, Queue를 사용하는 알고리즘을 풀다가 javadocs에서 ArrayDeque가 Stack이나 LinkedList 보다 더 빠르다는 설명을 보았다
+
+![7FB11D6F-CD63-45BE-BBA2-E05819C95B92](https://user-images.githubusercontent.com/92678400/178099343-812f367b-dc56-4c91-941f-0354517ea9cf.png)
+
+
+즉, ArrayDeque는 **Stack**과 **Queue** 둘 다로 쓰일 수 있다.
+
+```java
+Deque<Integer> queue = new ArrayDeque<>();
+Deque<Integer> stack = new ArrayDeque<>();
+
+for (int i = 1; i <= 3; i++) {
+	queue.offer(i);
+	stack.push(i);
+}
+
+for (int i = 0; i < 3; i++) {
+	System.out.println(queue.peek() +"  " + queue.poll());
+}
+System.out.println("^ Queue\nv Stack");
+for (int i = 0; i < 3; i++) {
+	System.out.println(stack.peek() + "  " + stack.pop());
+}
+//////////////////////
+1  1
+2  2
+3  3
+^ Queue
+v Stack
+3  3
+2  2
+1  1
+```
+
+**값을 확인하거나 꺼낼 때**는 두 경우 모두 `peek/poll/pop` 을 사용한다
+**값을 넣을 때** 어떤 메서드를 사용하냐에 따라 stack으로 동작할지, queue로 동작할지가 결정된다  
+* `offer`로 값을 입력하면 **Queue**
+* `push`  입력하면 **Stack**
+
+![6E3E9760-60EE-4542-8379-6325DA0C6267](https://user-images.githubusercontent.com/92678400/178099347-eaa93646-fbd9-4c0b-936d-4683f5615749.png)
+
+출처: [Baeldung](https://www.baeldung.com/java-array-deque)
+
+**offer로 값을 넣을 경우** 
+* head, tail =0 인 상태에서 tail에 값이 저장된 뒤, `tail index ++`
+* pop/poll 할 경우 head 위치의 값이 null로 되고 `head index ++`
+	* FIFO로 동작
+
+![A5E1A665-0584-4665-9C98-7F58A10E2A50](https://user-images.githubusercontent.com/92678400/178099356-1aa463c2-8d8d-4c0d-8b9e-120618468c94.png)
+
+**push로 값을 넣을 경우** (그림에서는 쉽게 설명하기 위해 0,1,2.. 순으로 설명한 듯 하다. 실제 코드는 15,14,13… 순으로 구현되어 있다)
+* tail =0, head=15(default 사이즈가 16)인 상태에서 head 위치에 값이 저장된 뒤 `head index--`
+* pop/poll는 Queue에서와 동일하다
+	* 여기서는 뒤에서부터 넣었기 때문에 LIFO로 동작하게된다
+
+![93A932EB-ED5D-4A23-9ED2-D423E3175E48](https://user-images.githubusercontent.com/92678400/178099365-66232a9a-40e1-42f9-ba9e-c8a68bedc98a.png)
+
+
+</details>
+
+<details><summary></summary>
+</details>
