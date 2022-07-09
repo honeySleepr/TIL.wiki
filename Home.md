@@ -1,5 +1,6 @@
 # TIL
 > 매일 어떤 공부를 하고 있는지 스스로 파악하기 위해 기록한다.<br>그날 배운 것 또는 그날 한 일을 메모 형태로 간단히 적는다 <br>추후 학습 정리는 wiki page 또는 블로그에 정리한다
+<br><br>그날 배운 게 없다면? 만든다
 <br>
 <details><summary>7월 4일(월)</summary>
 
@@ -498,17 +499,19 @@ v Stack
 
 출처: [Baeldung](https://www.baeldung.com/java-array-deque)
 
-**offer로 값을 넣을 경우** 
-* head, tail =0 인 상태에서 tail에 값이 저장된 뒤, `tail index ++`
+**offer로 값을 넣을 경우**
+* 초기값:  head, tail =0
+* tail 위치에 값이 저장된 뒤, `tail index ++`
 * pop/poll 할 경우 head 위치의 값이 null로 되고 `head index ++`
 	* FIFO로 동작
 
 ![A5E1A665-0584-4665-9C98-7F58A10E2A50](https://user-images.githubusercontent.com/92678400/178099356-1aa463c2-8d8d-4c0d-8b9e-120618468c94.png)
 
 **push로 값을 넣을 경우** (그림에서는 쉽게 설명하기 위해 0,1,2.. 순으로 설명한 듯 하다. 실제 코드는 15,14,13… 순으로 구현되어 있다)
-* tail =0, head=15(default 사이즈가 16)인 상태에서 head 위치에 값이 저장된 뒤 `head index--`
+* 초기값: `tail=0`, `head=15`(ArrayDeque default 사이즈가 16)
+* head 위치에 값이 저장된 뒤 `head index--`
 * pop/poll는 Queue에서와 동일하다
-	* 여기서는 뒤에서부터 넣었기 때문에 LIFO로 동작하게된다
+	* 여기서는 뒤에서부터 넣었기 때문에 LIFO로 동작하게 된다
 
 ![93A932EB-ED5D-4A23-9ED2-D423E3175E48](https://user-images.githubusercontent.com/92678400/178099365-66232a9a-40e1-42f9-ba9e-c8a68bedc98a.png)
 
