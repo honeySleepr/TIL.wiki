@@ -1,6 +1,6 @@
 # TIL
 > 매일 어떤 공부를 하고 있는지 스스로 파악하기 위해 기록한다.<br>그날 배운 것 또는 그날 한 일을 메모 형태로 간단히 적는다 <br>추후 학습 정리는 wiki page 또는 블로그에 정리한다
-<br><br>그날 배운 게 없다면? 만든다
+<br><br>그날 배운 게 없다면? 만들도록 하자
 <br>
 <details><summary>7월 4일(월)</summary>
 
@@ -518,5 +518,150 @@ v Stack
 
 </details>
 
-<details><summary></summary>
+<details><summary>7월 11일(월)</summary>
+
+### Array - deep copy
+
+배열을 **deep copy** 하는 방법 ( 참조값이 다른 아예 새로운 배열을 만든다)
+* `array.clone()`
+* `Arrays.copyOf(복사할 배열, 새 배열 길이)`
+* `Arrays.copyOfRange(복사할 배열, 시작 인덱스(포함), 종료 인덱스(미포함)`
+
+### 객체를 특정 필드를 기준으로 정렬하기
+
+객체를 특정 필드를 기준으로 정렬하려면 다음과 같이 구현한다
+
+1. 클래스 생성 시 Comparable 인터페이스를 구현하도록 한다
+```java
+class Point implements Comparable<Point> {
+
+	private final int x;
+	private final int y;
+
+	public Point(int x, int y) {
+		this.x = x;
+		this.y = y;
+	}
+```
+ 
+2. `compareTo()` 메서드를 override 하여 구현한다
+```
+@Override
+public int compareTo(Point point) {
+	if (this.x == point.x) {
+		return this.y - point.y;
+	}
+	return this.x - point.x;
+}
+```
+	* x를 기준으로 정렬하되, x값이 일치하는 경우에는 y 값을 기준으로 정렬한다는 의미이다.
+	* `return this.x-point.x` : 오름차순
+	* `return -(this.x-point.x)` : 내림차순
+
+3. `List<Point>` 를 생성하고 `Collections.sort()` 을 이용해 정렬한다
+
+---
+## 의존 관계 주입 방법
+### 생성자 주입
+> 생성자에 @Autowired를 달아주면, 파라미터의 객체들을 빈 컨테이너에서 찾아서 주입한다.
+> 항상 생성자 주입을 먼저 사용하고, 필요한 경우에만 다른 방법을 적용하자
+
+* 생성자가 하나일때는 @Autowired 를 생략하여도 된다.
+* 빈을 등록하면서 의존성 주입도 바로 같이 일어난다
+* 생성자 호출 시점에 딱 한 번만 호출되는 것이 보장된다(**불편**)
+* Bean을 등록하려면 객체를 생성해야하기 때문에, 등록 단계에서 바로 의존성이 주입된다.
+
+### 수정자(setter) 주입
+* 외부에서 의존성을 건드릴 수 있기 때문에 추천하지 않는 방법
+* 선택, 변경 가능성이 있는 의존관계에 사용
+
+### 필드 주입
+`@Autowired private final MemberRepository memberRepository`
+* 외부에서 조작을 할 수 없어서 테스트가 힘들다. 차라리 setter 주입이 낫다.
+* **테스트코드** 내에서와 같은 특수한 경우에만 쓰고, 애플리케이션 내에서는 쓰지말자
+
+---
+## @Autowired 옵션
+#### required = false
+```java
+@Autowired(required = false)
+public void setNoBean1(Member noBean1) {
+	System.out.println("noBean1 = " + noBean1);
+}
+```
+	* `required = false` 일때는 Bean이 없으면 메서드 자체가 실행되지 않는다 
+	* default인 `required = true` 일때는 Bean 이 없으면 에러가 발생한다.
+
+#### @Nullable
+```java
+@Autowired
+public void setNoBean2(@Nullable Member noBean2) {
+	System.out.println("noBean2 = " + noBean2);
+}
+
+```
+	* @Nullable이 붙으면 Bean이 없어도 @Autowired(required=true)로 인한 에러가 발생하지 않고 null이 대신 들어간다.
+	* 생성자 주입에서도 특정 파라미터는 꼭 필요하지 않을 때 @Nullable을 사용할 수 있다
+
+---
+### 조회 Bean 이 2개 이상일 때
+@Autowired는 타입으로 빈을 조회한다.
+같은 타입의 빈이 2개 이상 있을 경우, 예를 들어 **DiscountPolicy** 타입이 **FixedDiscountPolicy**, **RateDiscountPolicy** 두 개가 모두 빈으로 등록되어 있을때
+
+1. @Autowired **필드 또는 파라미터 명**을 선택할 빈의 이름으로 지정한다
+> 생성자의 파라미터를 `DiscountPolicy rateDiscountPolicy` 형태로 지정하면 RateDiscountPolicy가 주입된다.
+
+2. **@Qualifier** 을 사용한다
+	*  Bean을 등록할 때 식별자를 달아놓는다.
+```java
+@Bean
+@Qualifier("mainDiscountPolicy")
+public DiscountPolicy discountPolicy(){..}
+```
+	* 빈을 사용할 때도 Qualifier를 달아줘야한다
+	`@Qualifier("mainDiscountPolicy") DiscountPolicy discountPolicy`
+
+3. **@Primary** 를 사용한다
+> 빈 등록 시 @Primary를 붙여준다
+ 
+---
+
+### 커스텀 Annotation
+```java
+@Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.TYPE, ElementType.ANNOTATION_TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+@Inherited
+@Documented
+@Qualifier("mainDiscountPolicy")
+public @interface MainDiscountPolicy {
+}
+```
+
+
+### Map, List 로 여러 빈 조회
+
+```java
+private final Map<String, DiscountPolicy> policyMap;
+private final List<DiscountPolicy> policies;
+
+@Autowired
+public DiscountService(Map<String, DiscountPolicy> policyMap,
+	List<DiscountPolicy> policies) {
+	this.policyMap = policyMap;
+	this.policies = policies;
+	System.out.println("policyMap = " + policyMap);
+	System.out.println("policies = " + policies);
+}
+```
+
+* 이렇게 하면 등록된 `Bean`들 중 **DiscountPolicy** 타입 빈들이 Map과 List에 담기게된다.
+* 그리고 아래 메서드와 같이 다형성을 이용할 수 있게 된다.
+
+```java
+public int discount(Member member, int price, String discountCode) {
+	DiscountPolicy discountPolicy = policyMap.get(discountCode);
+	return discountPolicy.discount(member, price);
+}
+```
+
 </details>
