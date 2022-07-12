@@ -665,3 +665,94 @@ public int discount(Member member, int price, String discountCode) {
 ```
 
 </details>
+
+<details><summary>7월 12일(화)</summary>
+
+### DFS, BFS
+> 그래프를 순환하는 두가지 방법
+
+아래와 같은 이진 트리가 있을 때
+
+![6B91DE63-01FC-431D-B90C-551DB849AD1B](https://user-images.githubusercontent.com/92678400/178539766-6a0f156b-83a6-4f4d-a0f8-40aabce98372.png)
+
+* **DFS**(Depth-First Search) : `1 2 3 4 5 6 7` 순으로 조회
+
+말 그대로 가장 깊이 까지 내려간 다음에 옆 노드를 탐색한다
+
+**Stack** 또는 **재귀함수**로 구현한다
+
+* **BFS**(Breadth-First Search) : `1 2 5 3 4 6 7` 순으로 조회
+
+root 에서 가까운 노드들 부터 먼저 탐색한다
+
+**Queue**를 이용해서 구현한다
+
+> 이제 막 구현 방법을 이해한 상태라 어떤 탐색법을 어떤 타입의 문제에 사용하는건지는 문제들을 풀어봐야 정리가 될 것 같다.
+
+## 빈 생명주기 콜백
+### 스프링 빈의 이벤트 라이프사이클
+> 컨테이너 생성 
+> -> Bean 생성,등록(+생성자 의존관계 주입) -> 의존관계 주입(필드, setter) 
+> -> **초기화 콜백** -> 애플리케이션에서 빈 사용 -> **소멸 전 콜백** 
+> -> 스프링 종료
+ 
+**생성과 초기화 단계를 분리하는게 좋다**
+* **생성 단계**에서는 생성에 필수적인 (내부 값을 변경하는 등의 단순한, 가벼운) 작업을 하고,
+* 외부와 커넥션을 맺는 등의 무거운 동작을 하는 코드는 **초기화 단계**에 두도록 한다.
+
+### 초기화, 소멸 메서드 지정
+**방법 1. InitializingBean, DisposableBean**
+> 이 두 인터페이스를 구현하여 초기화, 소멸 메서드를 만들어줄 수 있지만 스프링 초기에 만들어진 방법이라 잘 쓰이지 않는다
+
+**방법 2. @Bean(initMethod = “init”, destroyMethod = “close”)**
+> 빈 등록 시점에 초기화와 소멸 메서드를 지정해줄 수 있다
+
+**방법 3. ✅ @PostConstruct, @PreDestroy 사용**
+> 이 방법을 사용하도록 한다. 해당 메서드에 어노테이션만 붙이면 끝난다. 
+> 다만 코드를 고칠 수 없는 외부 라이브러리에 대해서는 방법2를 쓰면 된다.
+
+---
+## 빈 스코프
+### Singleton, Prototype
+
+* **싱글톤** : 스프링 컨테이너의 시작시 빈 초기화 까지 전부 진행된 뒤,  컨테이너가 종료될 때 까지 유지된다. 가장 넓은 범위의 스코프이다. 
+* **프로토타입** : 스프링 컨테이너 시작시 **빈 생성**, **의존관계 주입** 까지 해준 뒤, 빈을 사용할 때 **초기화** 메서드를 호출한다. 그리고 그 뒤로는 컨테이너에서 일절 관리해주지 않는다
+
+#### ObjectProvider
+> **Dependency Lookup**(DL; 의존관계 탐색 기능) 제공. `ac.getBean()`와 같다.
+
+딱 의존 관계 탐색( i.e. 빈 꺼내기)만 하면 될 때는 ApplicationContext를 통째로 불러올 필요 없이 **ObjectProvider**를 사용하면 된다. `provider.getObject()`
+
+```java
+private final ObjectProvider<PrototypeBean> prototypeBeanProvider;
+
+// 생성자 + @Autowired
+
+public int logic(){
+	PrototypeBean bean = prototypeBeanProvider.getObject()
+	...
+}
+```
+
+**싱글톤으로 빈 안에서 프로토타입이 자동 주입된다면**?
+* 싱글톤 빈의 의존성 주입이 처음 빈 생성 시 한번 밖에 안 일어나기 때문에 요청이 여러번 와도 처음에 만들었던 프로토타입 인스턴스를 계속 사용하게 된다. 즉, 프로토타입 빈도 싱글톤 빈처럼 사용된다.
+* 이를 방지하려면 프로토타입 빈은 매번 새로 호출되도록 해줘야한다.
+ 
+## 웹 스코프
+### request 
+웹 요청이 들어오고 나갈 때 까지 유지된다. 각각의 HTTP 요청마다 별도의 빈 인스턴스가 생성된다. 
+`@Scope("reqeust")`
+
+* Controller 단에서 request scope 빈을 자동주입하게 되면, 컨테이너가 생성되는 단계에서는 request가 아직 오지 않은 상태이기 때문에 에러가 발생한다. 이 경우 이전에 다룬 **ObjectProvider**를 이용해 꺼내면 된다.     
+
+* 더 편한 방법으로는, 의존 관계 주입시 가짜 객체인 **Proxy 객체**를 넣어두고, 빈을 꺼내서 객체의 메서드를 호출 할 때 실제 객체를 불러오는 방법이 있다.
+`@Scope(value = "request", proxyMode = ScopedProxyMode.TARGET_CLASS`
+
+
+* 그 외 session, application, websocket scope 가 있다
+
+</details>
+
+<details><summary>to be continued..</summary>
+
+</details>
