@@ -877,6 +877,16 @@ handlerMappingMap.put("url3", new Controller3());
 </details>
 
 
+<details><summary>7월 14일(목)</summary>
+
+#### 오늘 한 일
+* 알고리즘 풀이(DFS, BFS)
+
+확실히 graph와 stack, queue등을 직접 그려보면서 풀면 이해가 훨씬 잘 된다.
+
+<img src="https://user-images.githubusercontent.com/92678400/179042064-9cca1f33-7011-421e-af3b-cb0430dd6555.jpeg" width="300px" />
+</details>
+
 <details><summary>to be continued..</summary>
 
 </details>
