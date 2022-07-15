@@ -887,6 +887,21 @@ handlerMappingMap.put("url3", new Controller3());
 <img src="https://user-images.githubusercontent.com/92678400/179042064-9cca1f33-7011-421e-af3b-cb0430dd6555.jpeg" width="300px" />
 </details>
 
-<details><summary>to be continued..</summary>
+<details><summary>7월 15일(금)</summary>
+<br>
+
+> 알고리즘만 풀다보니 학습 기록을 하기가 쉽지 않다<br>
+한 문제에만 국한되는 풀이를 적자니 별로 의미가 없는 것 같고, 해당 유형의 문제를 푸는 공통적인 방법을 정리하자니 아직 완전히 이해한 게 아니라서 말로 풀어쓰는게 어렵다<br>
+현재는 풀이를 정리하는 것 보다는 많이 풀어보는게 더 효과적일 것 같아서 알고리즘에 대한 TIL에는 시간을 할애하지 않으려고 한다
+
+### DFS 활용 알고리즘
+
+![AA9055F6-5ABB-47D8-AE6F-A43639CF2B2E](https://user-images.githubusercontent.com/92678400/179249503-b23c1b3c-197d-473a-bae7-b5f72f86b910.png)
+
 
 </details>
+
+
+<details><summary>To be continued..</summary>
+
+</details> 
