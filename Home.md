@@ -902,6 +902,116 @@ handlerMappingMap.put("url3", new Controller3());
 </details>
 
 
-<details><summary>To be continued..</summary>
+<details><summary>7월 17일(일)</summary>
+
+### @RequestMapping
+> 클래스나 메서드에 `@RequestMapping(“url”)` 형태로 사용한다. 해당 url으로 요청이 오면 해당되는 메서드가 호출된다.<br>
+> `@RequestMapping({“url1”, “url2”})`형태로 여러개의 매핑도 가능하다
+
+위의 HanderMapping 목록에서 우선순위 1순위인  **RequestMappingHandlerMapping**은 스프링 컨테이너에 등록된 Bean 중에 `@Controller` 또는 `@Component + @RequestMapping`이 붙어있는 클래스를 찾는다 
+
+### Model
+> ModelAndView 객체를 생성하지 않고 모델을 만든다
+
+사용 전
+```java
+public ModelAndView save(){
+ModelAndView mav = new ModelAndView("save-result");
+mav.addObject("member", member);
+return mav;
+}
+```
+
+사용 후
+```java
+public String save(Model model){
+model.addAttribute("member", member);
+return "save-result";
+```
+
+### war, jar 차이
+
+**war**<br>
+톰캣 같은 WAS를 별도로 설치하는 경우, 또는 jsp를 사용할 경우에 주로 사용한다
+
+**jar**<br>
+내장 톰캣으 어플레케이션을 구동하는 경우 사용한다
+
+### 로깅(logging)
+> 사용할 클래스에 @Slf4j를 붙여주고 `log.debug("name is {}", name)` 형태로 사용한다
+
+> 로깅은 최적화가 되어있기 때문에 일반 `System.out` 에 비해 수십배 이상 성능이 뛰어나다. 
+
+SLF4J는 인터페이스, 구현체는 logback, log4j 등등.
+
+스프링 부트는 logback을 기본으로 사용한다. 
+
+**주의** : 위의 `{}`를 사용하는 형식 대신 `(”name is” + name)` 형태로 사용하면, 해당 **레벨의 로그 출력 여부와 상관없이 불필요한 String 연산이 발생**한다. 중괄호를 쓰는 문법을 사용하도록 하자.
+
+#### 로깅 레벨 설정
+> Level : Trace > Debug > Info > Warn > Error<br>
+> 일반적으로 **개발에는 Debug**, **운영에는 Info** 레벨로 설정한다.
+
+application 설정 파일에 `logging.level.패키지경로=레벨` 를 추가해주면 된다
+* ex: `logging.level.com.bc=debug`
+* default는 info이다
+* Trace 쪽으로 갈 수록 더 큰 포괄적인 범위이다
+
+### @PathVariable
+> url의 경로 변수를 사용한다
+```java
+@GetMapping("/mapping/{변수명}")
+public String mappingPath(@PathVariable(“변수명”) String data){
+...}
+```
+
+* 변수명과 파라미터 이름이 같으면(i.e. data 대신 userId로 하면) `@PathVariable String 변수명`만 입력해줘도 된다. 
+
+### Mapping 옵션 : params, headers, consumes, produces
+> 순서대로 각각 특정 **url 파라미터**, **요청 header**, **요청 header content-type**, **요청 header accept-type**이 일치해야 해당 메서드로 매핑된다.
+
+ex: `@GetMapping(value = “/mapping-header”, headers = “mode=debug”)`
+-> `mode=debug` header가 있어야 매핑이 된다.
+
+### @RequestHeader
+> MultiValueMap을 통해 header를 전부 받거나, 헤더의 key를 명시하여 header 하나만 가져올 수도 있다.
+
+#### header 전부 가져오기
+```java
+public String headers(@RequestHeader MultiValueMap<String, String> map){...}
+```
+* **MultiValueMap** : 같은 key에 대해 여러 value가 저장 될 수 있다
+	* `map.get(“키값”)`을 하면 **List**가 반환된다.
+
+#### header 하나 가져오기
+`@RequestHeader(“host”) String host`
+* 여기서도 key 값과 파라미터 변수명이 일치하면 `(“host”)` 부분은 생략가능
+
+### @RequestParam
+> HttpServletRequest를 사용하지 않고 파라미터로 입력값을 받을 수 있다.
+
+사용 전
+```java
+public ModelAndView save(HttpServletRequest request) {
+	String username = request.getParameter("username");
+	...}
+```
+
+사용 후
+```java
+public ModelAndView save(
+	@RequestParam("username") String name,
+	@RequestParam int age,
+	@RequestParam(required = false) String gitId,
+	@RequestParam(defaultValue = "guest") String id
+) {..}
+```
+
+* GET 요청의 **쿼리 파라미터**와 POST 요청의 **HTML form** 둘다 **request parameter**에 해당된다
+* key값과 파라미터 변수명이 같다면 `(“username”)` 부분은 생략해도 된다
+
+</details> 
+
+<details><summary>...</summary>
 
 </details> 
