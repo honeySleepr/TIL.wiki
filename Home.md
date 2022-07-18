@@ -226,7 +226,7 @@ update & upgrade 를 통해 다운 받을 수 있는 package 리스트를 새로
 
 </details>
 
-<details><summary>7월 6일(수)</summary>
+<details><summary>7월 6일(수) - Spring 핵심원리 기본편 시작</summary>
 
 #### 오늘 한 일
 - 알고리즘 풀기
@@ -666,7 +666,7 @@ public int discount(Member member, int price, String discountCode) {
 
 </details>
 
-<details><summary>7월 12일(화)</summary>
+<details><summary>7월 12일(화) - Spring 핵심원리 기본편 끝</summary>
 
 ### DFS, BFS
 > 그래프를 순환하는 두가지 방법
@@ -753,9 +753,7 @@ public int logic(){
 
 </details>
 
-<details><summary>7월 13일(수)</summary>
-
-# 스프링 MVC 1편 시작
+<details><summary>7월 13일(수) - 스프링 MVC 1편 시작 </summary> 
 
 **웹서버** : 정적인 리소스만 제공
 Nginx, Apache 등이 해당
@@ -1009,6 +1007,63 @@ public ModelAndView save(
 
 * GET 요청의 **쿼리 파라미터**와 POST 요청의 **HTML form** 둘다 **request parameter**에 해당된다
 * key값과 파라미터 변수명이 같다면 `(“username”)` 부분은 생략해도 된다
+
+</details> 
+
+<details><summary>7월 18일(월) - Spring MVC 1편 끝</summary>
+
+### @ModelAttribute
+> **요청 파라미터**를 바로 객체의 필드에 넣어준다
+
+* 객체의 필드에 매핑이 되기 위해서는 해당 필드들에 값을 주입해주는 **생성자** 또는 **Setter**가 있어야 한다(이때 생성자의 접근제어자가 **private**이어도 작동한다)
+* required 옵션을 따로 설정하지 않으면 default가 true이기 때문에, @ModelAttribute를 적용한 객체에 `username`이라는 필드가 있는데 request parameter로 해당 값이 넘어오지 않으면 에러가 발생하며 나머지 정상적인 값들도 **매핑이 되지 않는다**
+* 반대로 필드에 없는 값이 넘어오는건 괜찮다 (매핑이 안될 뿐)
+* **@ModelAttribute도 생략할 수 있다**
+	* 파라미터가 String, int, Integer 같은 단순 타입일 경우 Annotation이 없으면 **@RequestParam**으로 인식되고
+	* 나머지 타입(ex: 내가 만든 객체)들은 **@ModelAttribute**으로 인식된다
+
+### @RequestBody
+> **Http message body**를 파라미터에 담는다
+
+* 객체의 필드에 매핑되기 위해서는 **기본생성자(인자가 없는 비어있는 생성자; 접근제어자 상관 없음)가 있어야 한다**
+* 신기하게도 필드를 직접 세팅하는 Setter나 생성자가 따로 없어도 정상 작동한다
+	* Setter 없이 Getter만 있어도 getter 메서드 이름을 통해 필드명을 찾아서 값을 할당해준다고 한다 [Spring @RequestBody에 기본생성자만 필요하고 Setter는 필요없는 이유 - 2](https://blogshine.tistory.com/446)
+*  @ModelAttribute 과는 다르게, 객체에 `username` 필드가 있을 때 request body로 해당 값이 넘어오지 않아도 에러가 나지 않는다.
+
+### @ResponseBody
+> 메서드에 달아주면 객체를 return 할 경우 JSON 형식으로 바꿔준다
+> @RestController에 포함되어있다
+
+### @ResponseStatus
+> ResponseEntity를 안쓰고도 HTTP Status를 응답에 넣을 수 있다
+
+메서드에 `@ResponseStatus(HttpStatus.CREATED)` 형태로 달아준다
+
+### HTTP 메세지 컨버터
+> `@RequestBody`, `@ResponseBody`, `HttpEntity` 가 사용되는 HTTP 메시지를 처리하는 역할을 한다.  
+> **Arguement Resolver**에서 호출된다 
+
+* **@RequestBody 요청**
+	* JSON 요청 -> HTTP 메시지 컨버터 -> 객체
+* **@ResponseBody 응답**
+	* 객체 리턴 -> HTTP 메시지 컨버터 -> JSON 응답
+
+### Arguement Resolver
+> 핸들러(컨트롤러)가 필요로 하는 다양한 파라미터들을 생성하여 컨트롤러에 넘겨준다
+> **RequestMappingHandlerAdapter** 에서 호출된다
+
+### ReturnValueHandler
+> Argument Resolver와 비슷한데 응답 값을 변환하고 처리한다
+
+* HTTP 메시지 컨버터 위치
+[image:AD498D74-05FF-447E-A57B-EB82F3E629CF-6803-000015C93E2A71EC/4FDAB337-8287-4F19-BD4C-185D29768742.png]
+
+* SpringMVC 전체 구조
+[image:8CC086C5-B178-4AE4-A138-C18EED49BF9E-6803-000015C97BE7B4DD/B4FF35B5-112C-4AEC-8650-20626A3A47B6.png]
+
+### PRG (Post, Redirect, Get)
+> Post 후에 새로고침을 할 경우 직전의 Post 요청이 중복으로 요청되는 걸 막기 위해   
+> Post -> Redirect -> Get 형태로 리다이렉트 시키는 방법
 
 </details> 
 
