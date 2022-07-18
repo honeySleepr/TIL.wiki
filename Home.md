@@ -1065,6 +1065,10 @@ public ModelAndView save(
 > Post 후에 새로고침을 할 경우 직전의 Post 요청이 중복으로 요청되는 걸 막기 위해   
 > Post -> Redirect -> Get 형태로 리다이렉트 시키는 방법
 
+---
+#### Spring MVC 1편 강의 끝
+View 페이지와 관련된 부분들은 당장은 나에게 필요가 없다고 판단해서 건너뛰었다.
+ 
 </details> 
 
 <details><summary>...</summary>
