@@ -1066,14 +1066,14 @@ public ModelAndView save(
 > Post -> Redirect -> Get 형태로 리다이렉트 시키는 방법
 
 ---
-#### Spring MVC 1편 강의 끝
+**Spring MVC 1편 강의 끝**  
 View 페이지와 관련된 부분들은 당장은 나에게 필요가 없다고 판단해서 건너뛰었다.
  
 </details> 
 
 <details><summary>7월 19일(화) - Spring MVC 2편 시작</summary>
 
-#### 오늘 한 일
+**오늘 한 일**
 * 알고리즘 풀기(DFS, BFS 유형)
 * MVC 2편 강의 듣기 시작
   * thymeleaf와 같은 view 페이지 관련 부분은 당장 급한게 아니라고 생각해서 패스하기로 하였다 
