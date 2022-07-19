@@ -1071,7 +1071,7 @@ View 페이지와 관련된 부분들은 당장은 나에게 필요가 없다고
  
 </details> 
 
-<details><summary>7월 19일(화)</summary>
+<details><summary>7월 19일(화) - Spring MVC 2편 시작</summary>
 
 #### 오늘 한 일
 * 알고리즘 풀기(DFS, BFS 유형)
