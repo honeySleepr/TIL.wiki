@@ -1,6 +1,6 @@
 # TIL
-> 매일 어떤 공부를 하고 있는지 스스로 파악하기 위해 기록한다.<br>추후 학습 정리는 wiki page 또는 블로그에 정리한다
-<br><br>그날 배운 게 없다면? 만들도록 하자
+> 매일 어떤 공부를 하고 있는지 스스로 파악하기 위해 기록한다
+
 <br>
 <details><summary>7월 4일(월)</summary>
 
@@ -1071,15 +1071,79 @@ View 페이지와 관련된 부분들은 당장은 나에게 필요가 없다고
  
 </details> 
 
-<details><summary>7월 19일(화) - Spring MVC 2편 시작</summary>
+<details><summary>7월 19일(화)</summary>
 
 **오늘 한 일**
 * 알고리즘 풀기(DFS, BFS 유형)
-* MVC 2편 강의 듣기 시작
-  * thymeleaf와 같은 view 페이지 관련 부분은 당장 급한게 아니라고 생각해서 패스하기로 하였다 
 
 </details> 
 
-<details><summary>...</summary>
+<details><summary>7월 20일(수)</summary><br>
+
+**오늘 한 일**
+* 알고리즘 풀기(DFS, BFS 유형)
+
+</details> 
+
+<details><summary>7월 21일(목) - Spring MVC 2편 시작</summary><br>
+
+**오늘 한 일**
+* 오브젝트 1시간 읽기
+* 알고리즘 풀기
+* Spring MVC2 강의 보기(검증 부분)
+
+## 스프링 MVC 2편
+
+> Thymeleaf 를 쓰는 부분은 거의 건너뛰었다
+
+### BindingResult
+> 검증 오류를 보관하는 객체
+
+* 메서드 인자에서 @ModelAttribute 객체 바로 다음에 위치해야한다
+* `BindingResult`가 없는 상태에서 `@ModelAttribute`에서 데이터 바인딩 오류가 나면 컨트롤러가 호출되지 않는다(= 400에러 화면이 표시된다)
+* `if(bindingResult.hasErrors())`를 이용해 error가 발생한 경우 특정 로직을 실행하도록 할 수 있다 (ex: 원래 페이지로 redirect)
+
+##### TypeMismatch (타입 변환 에러)
+> int 필드에 String을 입력했을 때와 같이 타입 변환이 실패했을 때 발생한다
+
+이때 기본 오류 메시지가 아닌 커스텀 메시지를 만들려면
+`messages.properties` 에 다음 내용을 추가한다
+```java
+typeMismatch.java.lang.Integer=숫자를 입력해주세요.
+typeMismatch=타입 오류입니다.
+```
+다른 파일에 만들어주고 싶다면 application 설정 파일에 `spring.messages.basename=파일명`을 추가하고
+`파일명.properties` 파일을 생성하여 위와 똑같이 해준다
+ 
+
+### Bean Validation
+
+build.gradle에 다음 의존성을 추가해주면
+`implementation ‘org.springframework.boot:spring-boot-starter-validation’`
+
+스프링 부트에서 자동으로 `LocalValidatoryFactoryBean`을 글로벌 Validator로 등록한다 -> Annotation 기반의 검증기
+
+객체에 **@Validated** 또는 **@Valid**를 붙여주면, 해당 객체에 대해서 Validator가 작동하게 된다
+
+* @Validated : Spring 프레임워크의 기능
+* @Valid : Java 표준 기능. Spring 외의 다른 프레임워크에서 사용할 수 있다
+> 어느걸 쓰던 상관없지만, **@Validated**에는 **groups** 기능이 포함되어 있다
+
+* groups는 각 필드에 걸리는 조건을 실행되는 메서드에 따라 나눌 수 있는 기능인데, 실무에선 잘 쓰이지 않는다. 이 방법 대신에 상황에 따라 DTO를 나누는 방법이 사용된다
+
+##### 검증 로직 순서
+
+1. @ModelAttribute에 의해 객체의 필드에 Request Parameter 값들이 입력된다  
+2. 1에서 타입 변환에 실패하여 값 입력이 실패하는 경우 **FieldError**가 추가된다   
+3. 1에서 <u>타입 바인딩에 성공한 경우에만</u> Validator가 작동한다  
+
+요약 : @ModelAttribute -> 필드 타입으로 변환 시도 -> 변환 실패 시 FieldError, 성공 시 BeanValidation 검사
+ 
+
+</details> 
+
+<details><summary>...</summary><br>
+
+**오늘 한 일**
 
 </details> 
