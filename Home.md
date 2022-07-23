@@ -1142,6 +1142,52 @@ build.gradle에 다음 의존성을 추가해주면
 
 </details> 
 
+<details><summary>7월 24일(금)</summary><br>
+
+**오늘 한 일**
+* 오브젝트 1시간 읽기
+* 알고리즘 1 문제
+* MVC 2 강의 보기
+
+의존성은 Web -> Domain 방향으로 단방향이어야 한다
+즉, Web이 Domain에 의존하도록 해야지, **Domain이 Web에 의존하면 안된다**!
+
+* classA가 classB에 “의존한다” 라는 건 다음과 같다
+	* classA가 classB를 “알고 있다”
+	* classA가 classB를 “참조한다”
+	* classA가 classB를 인자 또는 필드로 가지고 있다 : `ClassB classB`
+	* classA에서 classB 객체를 생성한다 : `ClassB b = new ClassB(..)` 
+
+---
+## 쿠키🍪
+
+* 영속 쿠키 : 지정된 만료 날짜 까지는 브라우저가 종료되어도 남아있는 쿠키
+* 세션 쿠키 : 브라우저를 끄면 사라지는 쿠키
+
+##### @CookiValue
+메서드 인자로 쿠키를 받는다
+```java
+@GetMapping("/")
+public String homeLogin(@CookieValue(name = "memberId", required = false) Long memberId)
+```
+
+#### 쿠키의 보안 문제 
+
+* 쿠키 값은 임의로 변경할 수 있다
+* 쿠키에 저장된 정보는 쉽게 노출될 수 있다
+
+### @SessionAttribute
+> 메서드 인자에서 session 데이터를 바로 꺼내볼 수 있다
+`@SessionAttribute(name = SessionConst.LOGIN_MEMBER, required = false) Member loginMember`
+
+##### TrackingModes
+브라우저를 새로 시작하고 처음 로그인하면 URL 뒤에 `;jsessionId=..` 가 붙는다
+이건 브라우저가 쿠키를 지원하지 않는 경우를 위해 쿠키 대신 URL을 통해 세션을 유지하는 방법이다. 
+URL 전달 방식을 끄려면 application.properties 파일에 다음 내용을 추가해주면 된다
+`server.servlet.session.tracking-modes=cookie`
+
+</details> 
+
 <details><summary>...</summary><br>
 
 **오늘 한 일**
