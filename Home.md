@@ -1181,9 +1181,9 @@ public String homeLogin(@CookieValue(name = "memberId", required = false) Long m
 `@SessionAttribute(name = SessionConst.LOGIN_MEMBER, required = false) Member loginMember`
 
 ##### TrackingModes
-브라우저를 새로 시작하고 처음 로그인하면 URL 뒤에 `;jsessionId=..` 가 붙는다
-이건 브라우저가 쿠키를 지원하지 않는 경우를 위해 쿠키 대신 URL을 통해 세션을 유지하는 방법이다. 
-URL 전달 방식을 끄려면 application.properties 파일에 다음 내용을 추가해주면 된다
+브라우저를 새로 시작하고 처음 로그인하면 URL 뒤에 `;jsessionId=..` 가 붙는다  
+이건 브라우저가 쿠키를 지원하지 않는 경우를 위해 쿠키 대신 URL을 통해 세션을 유지하는 방법이다.  
+URL 전달 방식을 끄려면 application.properties 파일에 다음 내용을 추가해주면 된다  
 `server.servlet.session.tracking-modes=cookie`
 
 </details> 
