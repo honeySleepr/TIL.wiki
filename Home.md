@@ -1186,10 +1186,136 @@ public String homeLogin(@CookieValue(name = "memberId", required = false) Long m
 URL 전달 방식을 끄려면 application.properties 파일에 다음 내용을 추가해주면 된다  
 `server.servlet.session.tracking-modes=cookie`
 
+##### 세션 타임아웃 설정
+`application.properties` 파일에서
+`server.servlet.session.timeout=60`
+	* 분 단위로 설정(최소 60s 부터)
+	* 지정된 시간 동안 Http 요청이 없으면 세션이 지워지고, 요청이 있으면 해당 요청 시간을 기준으로 타임아웃 시간이 다시 리셋된다
+
+> 세션은 **메모리**에 저장되기 때문에 최소한의 정보만을 저장해야한다
+
+</details> 
+
+<details><summary>7월 25일(월)</summary><br>
+
+### Union-Find 알고리즘 (aka Disjoint-set 알고리즘)
+> 그래프에서 두 개의 노드가 서로 같은 그래프에 속해 있는지 판별하는 알고리즘
+
+```java
+private void union(int a, int b) {
+	if (find(a) != find(b)) {
+		arr[find(a)] = find(b);
+	}
+}
+
+private int find(int i) {
+	if (i == arr[i]) {
+		return i;
+	}
+	arr[i] = find(arr[i]);
+	return arr[i];
+}
+```
+---
+
+## 필터, 인터셉터 
+> 필터는 서블릿의 기능이고 인터셉터는 스프링 기능이다
+> AOP로도 필터/인터셉터의 기능을 대체할 순 있지만, 웹과 관련된 공통관심사를 처리할 때는 웹관련 기술들이 함께 제공되는 서블릿 필터나 인터셉터를 사용하는 게 낫다.
+
+### 서블릿 필터
+> 문지기 역할을 한다  
+> HTTP 요청 -> WAS -> **필터** -> 서블릿 -> 컨트롤러
+> 필터에 걸리게 되면 서블릿 자체가 호출되지 않고 막힌다 
+
+##### doFilter()
+> Http 요청이 올때마다 먼저 호출된다
+
+
+##### 필터 구현 순서
+
+1. `javax.servlet` 패키지의 `Filter` 인터페이스를 구현하는 클래스를 생성한다 
+2. `doFilter()`를 오버라이딩 하여 필터 로직을 구현한다 
+	* 이때 `chain.doFilter(reqeust,response)`를 호출해 줘야 다음 필터를 호출하거나, 필터가 없으면 서블릿을 호출하게 된다. 
+	* 이걸 안해주면 서블릿->컨트롤러가 호출이 안되기 때문에 페이지가 다음 단계로 넘어가질 않는다 
+3. 프로젝트 root 경로에 `@Configuration`을 붙인 Config 클래스를 생성한다
+4. FilterRegistrationBean을 사용해 필터를 등록한다
+```java
+	@Bean
+	public FilterRegistrationBean logFilter() {
+		FilterRegistrationBean<Filter> filterBean = new FilterRegistrationBean<>();
+		filterBean.setFilter(new LogFilter());
+		filterBean.setOrder(1);
+		filterBean.addUrlPatterns("/*");
+
+		return filterBean;
+	}
+}
+```
+	* `filterBean.setFilter(new LogFilter())` : 1에서 생성한 클래스를 필터로 등록
+
+
+### 인터셉터
+> 필터가 서블릿이 제공하는 기능인 반면 인터셉터는 스프링 MVC의 기능이다  
+> 필터보다 정교하고 다양한 기능을 지원한다     
+> HTTP 요청 -> WAS -> 필터 -> 서블릿 -> **인터셉터** -> 컨트롤러  
+
+1. `HandlerInterceptor` 인터페이스를 구현하고, 필요한 메서드들을 오버라이딩 한다
+	* `preHandle()` : 컨트롤러 요청 전에 호출된다
+	* `postHandle()` :  컨트롤러 요청 후에 호출된다. 단, **컨트롤러에서 예외 발생 시 호출되지 않는다**!
+	* `afterCompletion` : 뷰가 렌더링 된 이후에 호출된다. **컨트롤러 예외 여부와 상관없이 항상 호출된다**
+2. `WebMvcConfigurer`를 구현하는 Config 클래스를 만들어 `addInterceptor`에 1에서 만든 클래스를 추가한다
+```java
+@Override
+public void addInterceptors(InterceptorRegistry registry) {
+	registry.addInterceptor(new LogInterceptor())
+		.order(1)
+		.addPathPatterns("/**")
+		.excludePathPatterns("/css/**", "/*.ico", "/error");
+}
+```
+
+> 서블릿 필터보다 인터셉터가 사용하기 편리하다!
+
+### ArgumentResolver
+> 메서드 파라미터에 커스텀 Annotation을 적용할 수 있게 해준다  
+
+기존에 `httpRequest.getSession() -> session.getAttribute() -> Member loginMember` 형태로 꺼내야했던 것을  
+메서드 파라미터에서 `@Login Member loginMember` 형태로 바로 받을 수 있다  
+
+1. 원하는 Custom Annotation을 생성한다
+```java
+@Target(ElementType.PARAMETER)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Login {
+}
+```
+	* `@Target` : 해당 어노테이션을 파라미터에 사용하도록 설정
+	* `@Retention` : 리플렉션 등을 활용할 수 있도록 Runtime 까지 어노테이션 정보가 남아있도록 설정 (??)
+2. `HandlerMethodArgumentResolver` 인터페이스를 구현하는 클래스를 생성하고 메서드들을 오버라이딩 한다
+	* `supportsParameter` :  호출되는 컨트롤러의 메서드에서 지정된 타입의 파라미터가 쓰이는지 확인한다. true가 반환되는 경우에만 `resolveArgument()` 메서드가 호출된다
+		* 처음 한번만 실행 되고 이후로는 캐쉬된 값을 사용하기 때문에 호출되지 않고 바로 `resolveArgument()`가 호출된다
+```java
+/* 메서드의 파라미터에 @Login이 붙어있는가 확인 */
+boolean hasLoginAnnotation = parameter.hasParameterAnnotation(Login.class);
+
+/* 메서드 파라미터의 타입이 Member 타입인가 확인 */
+boolean hasMemberType = Member.class.isAssignableFrom(parameter.getParameterType());
+return hasLoginAnnotation && hasMemberType;
+```
+	* `resolveArgument` : 컨트롤러 호출 직전에 호출되어 필요한 파라미터 정보를 생성해준다. 여기서는 @Login이 붙어있는 파라미터에 넣어줄 값을 찾아서 반환해준다. 이 값은 session에 있는 Member 인스턴스이므로 `return session.getAttribute(SessionConst.LOGIN_MEMBER);`
+ 
+3. `WebMvcConfigurer`를 구현하는 Config 클래스를 생성한다
+4. `addArgumentResolvers`메서드를 오버라이딩 하여 2에서 생성한 클래스를 등록한다
+```java
+@Override
+public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
+	resolvers.add(new LoginMemberArgumentResolver());
+}
+```
+
 </details> 
 
 <details><summary>...</summary><br>
 
-**오늘 한 일**
 
 </details> 
