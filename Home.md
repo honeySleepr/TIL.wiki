@@ -1351,6 +1351,8 @@ while (queue.size() > 0) {
 }
 
 ```
+* 코드가 이해가 안될 때는 코드에 대고 직접 값을 표시하면서 생각해보는게 도움이 많이되었다
+<img src="https://user-images.githubusercontent.com/92678400/181067829-3befff1d-e3a6-41e6-9da4-9b3755f5662f.png" width="600px" />
 
 </details> 
 
