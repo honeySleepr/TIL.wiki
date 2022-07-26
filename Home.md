@@ -1164,7 +1164,7 @@ build.gradle에 다음 의존성을 추가해주면
 * 영속 쿠키 : 지정된 만료 날짜 까지는 브라우저가 종료되어도 남아있는 쿠키
 * 세션 쿠키 : 브라우저를 끄면 사라지는 쿠키
 
-##### @CookiValue
+##### @CookieValue
 메서드 인자로 쿠키를 받는다
 ```java
 @GetMapping("/")
@@ -1311,6 +1311,45 @@ return hasLoginAnnotation && hasMemberType;
 public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
 	resolvers.add(new LoginMemberArgumentResolver());
 }
+```
+
+</details> 
+
+<details><summary>7월 26일(화)</summary><br>
+
+### TreeSet
+
+> 입력된 데이터들이 **정렬** 되는 Set 인터페이스의 구현체  
+> pollFirst, pollLast 메서드가 구현되어 있다
+> 생성 시 Comparator 옵션을 통해 오름차순, 내림차순을 지정할 수 있다.
+`TreeSet<Integer> set = new TreeSet<>(Comparator.reverseOrder())`
+
+### LinkedHashSet
+> 입력된 데이터들이 **순서**대로 저장되는 Set 인터페이스의 구현체
+
+### PriorityQueue
+> Comparator에 의해 정렬된 순서대로 poll() 되는 Queue
+
+### 다익스트라 알고리즘
+> 다이나믹 프로그래밍을 활용한 최소 경로 탐색 알고리즘
+
+```java
+while (queue.size() > 0) {
+	Road poll = queue.poll();
+	int pollCity = poll.city;
+	int pollCost = poll.cost;
+
+	if (arr[pollCity] < pollCost) {
+		continue;
+	}
+	for (Road road : list.get(pollCity)) {
+		if (arr[road.city] > pollCost + road.cost) {
+			arr[road.city] = pollCost + road.cost;
+			queue.add(new Road(road.city, pollCost + road.cost));
+		}
+	}
+}
+
 ```
 
 </details> 
