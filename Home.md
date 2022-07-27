@@ -2,7 +2,7 @@
 > 매일 어떤 공부를 하고 있는지 기록한다
 
 <br>
-<details><summary>7월 4일(월)</summary>
+<details><summary><u>7월 4일(월)</u></summary>
 
 ## `tee` 명령어
 * `echo "AAAAAA" > /etc/nginx/conf.d/service-url.inc`
@@ -516,7 +516,7 @@ v Stack
 
 
 </details>
-
+<br>
 <details><summary>7월 11일(월)</summary>
 
 ### Array - deep copy
@@ -1008,7 +1008,7 @@ public ModelAndView save(
 * key값과 파라미터 변수명이 같다면 `(“username”)` 부분은 생략해도 된다
 
 </details> 
-
+<br>
 <details><summary>7월 18일(월) - Spring MVC 1편 끝</summary>
 
 ### @ModelAttribute
@@ -1194,7 +1194,7 @@ URL 전달 방식을 끄려면 application.properties 파일에 다음 내용을
 > 세션은 **메모리**에 저장되기 때문에 최소한의 정보만을 저장해야한다
 
 </details> 
-
+<br>
 <details><summary>7월 25일(월)</summary><br>
 
 ### Union-Find 알고리즘 (aka Disjoint-set 알고리즘)
