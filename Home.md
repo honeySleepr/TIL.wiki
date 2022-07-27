@@ -2,7 +2,7 @@
 > 매일 어떤 공부를 하고 있는지 기록한다
 
 <br>
-<details><summary><u>7월 4일(월) - GitHub Actions</u></summary>
+<details><summary>7월 4일(월) - GitHub Actions</summary>
 
 ## `tee` 명령어
 * `echo "AAAAAA" > /etc/nginx/conf.d/service-url.inc`
