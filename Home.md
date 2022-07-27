@@ -15,7 +15,6 @@
 2. 출력 내용을 파일에 넣는 tee 명령을 이용하여 해결하였다
 `echo "AAAAAA" | sudo tee /etc/nginx/conf.d/service-url.inc`
 
-
 ## Forward Proxy, Reverse Proxy
 
 > 사용자로부터 오는 요청을 처리해주는게 Forward Proxy,
@@ -1353,6 +1352,113 @@ while (queue.size() > 0) {
 ```
 * 코드가 이해가 안될 때는 코드에 대고 직접 값을 표시하면서 생각해보는게 도움이 많이되었다
 <img src="https://user-images.githubusercontent.com/92678400/181067829-3befff1d-e3a6-41e6-9da4-9b3755f5662f.png" width="600px" />
+
+</details> 
+
+<details><summary>7월 27일(수)</summary><br>
+
+## 예외처리
+> 요약 :  예외 처리는 @ExceptionHandler + @ControllerAdvice 조합으로 깔끔하게!
+
+기본적으로 예외가 catch 되지 않고 서블릿까지 던져지면 브라우저에서는 500 에러로 표시된다
+
+* 요청 
+`WAS -> 필터 -> 서블릿 -> 인터셉터 -> 컨트롤러`
+* 컨트롤러에서 에러 발생
+`WAS <- 필터 <- 서블릿 <- 인터셉터 <- 컨트롤러(에러)`
+* 오류 페이지 다시 호출
+`WAS -> 서블릿 -> 컨트롤러 `
+	* 여기서 필터와 인터셉터는 에러페이지 요청 시에는 호출되지 않도록 함
+		* 필터 : `dispatchType = REQUEST`에 대해서만 호출되도록 함
+		* 인터셉터 : `excludePatterns()`를 통해 에러페이지 호출 URI 제외시킴
+
+### BasicErrorController
+> 예외에 대해서 적절한 html 화면을 제공할 때 사용되는 컨트롤러
+
+스프링 부트에서 제공하는 기능으로, `WebServerCustomizer`를 직접 만들고 ErrorPage를 추가하는 작업을 안해도 된다
+
+**Error page 선택 우선 순위**
+1. `resources/templates/error/에러코드.html`
+2. `resources/static/error/에러코드.html`
+3. `resources/templates/error.html`
+
+* 여기서 html파일은 `404`처럼 에러코드를 구체적으로 명시하거나 `4xx` 형식으로 만들면 된다(`4xx`는 모든 400번대 에러에 대해서 해당 error 페이지가 사용된다는 뜻)
+
+* 1,2에 조건에 맞는 파일이 없으면 default로 3번 파일이 호출된다
+
+* 에러 표기 시에 어떤 정보들을 포함할지 `application.properties` 파일을 통해 설정할 수 있다
+```
+server.error.include-exception=true
+server.error.include-message=on_param
+server.error.include-stacktrace=on_param
+server.error.include-binding-errors=on_param
+```
+ 
+### ExceptionResolver
+> 핸들러에서 발생하는 예외를 바로 WAS로 바로 보내지 않고 중간에 잡아서 처리해줄 수 있게 해준다 (만약 처리하지 않고 그대로 WAS까지 예외가 던져지면 **500** 에러 발생)
+
+<img src="https://user-images.githubusercontent.com/92678400/181257246-73e38491-3b6f-4df0-8fcb-a03e12a87234.png" width="800px"/>  
+
+출처: 김영한님의 스프링 MVC2 강의  
+
+수동으로 예외들을 잡으려면 `HandlerExceptionResolver`를 구현하는 클래스를 생성하고, `resolveException()` 메서드를 오버라이딩하여 아래와 같이 구현할 수 있다  
+```java
+if (ex instanceof IllegalArgumentException) {
+	response.sendError(HttpServletResponse.SC_BAD_REQUEST, ex.getMessage());
+	return new ModelAndView();
+}
+```
+
+
+하지만 스프링에서 자동으로 등록해주는 `ExceptionResolver`들을 쓰면 훨씬 편하다!  다음 순서대로 우선적으로 호출된다
+1. ExceptionHandlerExceptionResolver : 예외 발생 시 `@ExceptionHandler`이 붙어있는 메서드를 호출한다(**메서드 인자에 있는 예외 타입과 매치**가 되면 해당 메서드가 호출된다)
+```java
+@ExceptionHandler
+public ResponseEntity<ErrorResult> userExHandler(UserException e) {
+	ErrorResult errorResult = new ErrorResult("USER-EX", e.getMessage());
+	return new ResponseEntity(errorResult, HttpStatus.BAD_REQUEST);
+}
+```
+
+2. ResponseStatusExceptionResolver : `@ResponseStatus` 어노테이션을 찾아서 `response.sendError()`를 호출하여 에러코드를 바꿔준다
+3. DefaultHandlerExceptionResolver : 스프링 내부 오류를 처리해준다 (ex: 파라미터 타입이 맞지 않는 경우 발생하는 `TypeMismatchException`)
+
+> @ExceptionHandler를 사용하면 HandlerExceptionResolver 인터페이스를 구현하지 않고도 편리하게 에러를 처리할 수 있다.  
+하지만, 해당 로직을 예외를 처리할 컨트롤러 안에 작성해야하기 때문에 코드가 지저분해지기도하고, 각각의 컨트롤러에 대해 @ExceptionHandler를 적용한 메서드를 만들어줘야한다.  
+이러한 불편함을 없애기 위해 사용하는 것이 `@ControllerAdvice`!
+
+### @ControllerAdvice
+> 지정된 컨트롤러들에서 발생한 예외들을 다 잡아준다. 각각의 예외에 대한 처리는 @ExceptionHandler를 사용한다
+
+* `@RestControllerAdvice`는 @ControllerAdvice + @ResponseBody 와 같다
+
+```java
+@RestControllerAdvice
+public class ExControllerAdvice {
+
+@ResponseStatus(HttpStatus.BAD_REQUEST)
+@ExceptionHandler 
+public ResponseEntity<ErrorResult> userExHandler(UserException e) {
+	ErrorResult errorResult = new ErrorResult("USER-EX", e.getMessage());
+	return new ResponseEntity(errorResult, HttpStatus.BAD_REQUEST);
+}
+
+@ResponseStatus(HttpStatus.FORBIDDEN)
+@ExceptionHandler 
+public method2(XXException e){..}
+...
+}
+```
+
+#### Controller 범위 지정
+> 예외를 잡을 Controller의 범위를 지정할 수 있다  
+> 범위를 생략하면 모든 Controller의 예외를 잡는다
+
+* `@ControllerAdvice(assignableTypes = {ControllerA.class, ControllerB.class})`
+특정 Controller들만 지정
+
+* `@ControllerAdvice("com.example.teapot")`
+특정 패키지 내의 Controller들을 지정
 
 </details> 
 
