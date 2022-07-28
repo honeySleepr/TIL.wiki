@@ -1482,6 +1482,15 @@ Integer[] arr = list.toArray(new Integer[0]);
 
 * `new Integer[0]` 을 해주는 이유는 [Baeldung](https://www.baeldung.com/convert-array-to-list-and-list-to-array)과 [여기](https://shipilev.net/blog/2016/arrays-wisdom-ancients/#_conclusion)(두 번째 링크는 너무 길어서 못 읽어보았다)
 
+### Comparator, Collections.sort()
+> 특정 값을 기준으로 정렬하기를 원할 때, `Comparator`를 구현하는 클래스를 만들어 `compareTo()`를 오버라이딩 해도 되지만, 람다식을 이용해 더 간단하게 구현할 수 있다
+
+```java
+Collections.sort(list, (o1, o2) -> {
+	return o1.cost - o2.cost;
+});
+```
+
 </details> 
 
 <details><summary>...</summary><br>
