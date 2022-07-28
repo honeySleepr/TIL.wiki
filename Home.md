@@ -1462,6 +1462,28 @@ public method2(XXException e){..}
 
 </details> 
 
+<details><summary>7월 28일(목) - Spring MVC 2편 끝</summary><br>
+
+> MVC 2편의 뒷 부분(타입 컨버터, 파일 업로드) 부분은 써본 적이 없는 기술이라 와닿지 않아서 패스하였다
+---
+
+### Array to List
+> Array를 List로 변환
+```java
+List<Integer> list = new ArrayList<>(Arrays.asList(arr))
+```
+
+### List to Array
+> List 를 Array로 변환
+
+```java
+Integer[] arr = list.toArray(new Integer[0]);
+```
+
+* `new Integer[0]` 을 해주는 이유는 [Baeldung](https://www.baeldung.com/convert-array-to-list-and-list-to-array)과 [여기](https://shipilev.net/blog/2016/arrays-wisdom-ancients/#_conclusion)(두 번째 링크는 너무 길어서 못 읽어보았다)
+
+</details> 
+
 <details><summary>...</summary><br>
 
 
