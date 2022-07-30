@@ -1,4 +1,3 @@
-### 7월 TIL
 
 <details><summary>7월 4일(월) - GitHub Actions</summary>
 
