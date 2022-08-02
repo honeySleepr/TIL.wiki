@@ -49,9 +49,9 @@
 
 <details><summary>8월 2일(화)</summary><br>
 
-### @ConfigurationProperties
+## @ConfigurationProperties
 
- <img src="https://user-images.githubusercontent.com/92678400/182437226-45f792ba-a241-4d90-b5db-2b0b20fda362.png" width="900px" />
+ <img src="https://user-images.githubusercontent.com/92678400/182438892-6f456ea8-583f-4ab5-bd72-e385317189cc.png" width="900px" />
 
 
 ### 에라토스테네스의 체
