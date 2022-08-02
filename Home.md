@@ -47,6 +47,35 @@
 
 </details> 
 
+<details><summary>8월 2일(화)</summary><br>
+
+### 에라토스테네스의 체
+> 소수를 구하는 방법
+
+```java
+for (int i = 2; i * i <= N; i++) { 
+    if (arr[i] == 0) { /* 소수 인 경우 0, 소수가 아닌 경우 1*/
+        for (int k = i * i; k <= N; k += i) {
+            arr[k] = 1;
+        }
+    }
+}
+```
+
+* 만약 소수 리스트가 아니라, 단순하게 특정 숫자가 소수인지를 판별하는 경우라면 굳이 2중 for문을 돌 필요가 없다
+```java
+private boolean isPrime(int num) {
+    for (int i = 2; i * i <= num; i++) {
+        if (num % i == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+</details> 
+
 <details><summary>...</summary><br>
 
 
