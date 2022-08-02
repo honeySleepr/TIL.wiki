@@ -49,6 +49,11 @@
 
 <details><summary>8월 2일(화)</summary><br>
 
+### @ConfigurationProperties
+
+ <img src="https://user-images.githubusercontent.com/92678400/182437226-45f792ba-a241-4d90-b5db-2b0b20fda362.png" width="900px" />
+
+
 ### 에라토스테네스의 체
 > 소수를 구하는 방법
 
