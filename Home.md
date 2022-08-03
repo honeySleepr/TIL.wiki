@@ -81,6 +81,55 @@ private boolean isPrime(int num) {
 
 </details> 
 
+<details><summary>8월 3일(수)</summary><br>
+
+### toMap()
+> Collection을 **Map**으로 변환해준다  
+`list.stream().collect(Collectors.toMap(~))..`
+```java
+List<Integer> list = new ArrayList<>(List.of(5, 2, 3, 4, 5));
+
+Map<Integer, Integer> collect1 = list.stream()
+    .collect(Collectors.toMap(i -> i, i -> i * 100));
+// 키 중복(=5)이 있어서 IllegalStateException!
+
+Map<Integer, Integer> collect2 = list.stream()
+    .collect(Collectors.toMap(i -> i, i -> i * 100, (v1, v2) -> v1 * 100 + v2));
+// [2=200, 3=300, 4=400, 5=50500]
+
+Map<Integer, Integer> collect3 = list.stream()
+    .collect(Collectors.toMap(i -> i, i -> i * 100, (v1, v2) -> v1 * 100 + v2, LinkedHashMap::new));
+// [5=50500, 2=200, 3=300, 4=400]
+```
+**toMap() 의 인자는 최소 2개, 최대 4개이다**  
+* toMap(1,2)  
+* toMap(1,2,3)  
+* toMap(1,2,3,4)  
+  
+
+1. **Key를 결정하는 Function**
+list의 요소를 인자로 사용하여 반환값을 결정한다. 
+	* `i -> i` 형태로 그대로 자기 자신을 출력해도 되고 (Function.identity()도 이와 같은 역할을 한다)  
+	* `i -> i.getname()` 형태로도 쓸 수 있고 
+	* `i -> Boolean.TRUE` 처럼 입력 인자와 상관 없는 값을 반환해도 된다
+	* 
+2. **Value 를 결정하는 Function**
+1번과 마찬가지로 입력 인자를 받아 반환값을 지정해주면 된다
+
+3. **만약 Key 중복이 일어날 경우 처리하는 BinaryOperator**
+BinaryOperator는 BiFunction의 하위타입 인터페이스이다  
+즉, 입력값 두 개를 넣고 반환값 하나를 받는 function인 것이다
+	*  `(a,b) -> a` : key A에 대해 value가 a(원래 있던 값), b(나중에 들어온 값) 두개가 입력되어 중복이 발생했을 때 어떻게 처리할지를 정의해주면 된다  
+	이 경우엔 이후 값은 안 쓰고 기존 값을 그대로 value로 유지하겠다는 것
+
+4. **반환할 Map 구현체를 정의하는 Supplier**
+네번째 인자를 생략할 경우 default로 **HashMap**이 생성된다  
+	* 예를 들어 입력 순서를 유지하고 싶다면 `LinkedHashMap::new` 형태로 사용할 수 있다
+
+<img src="https://user-images.githubusercontent.com/92678400/182685100-17116460-29c8-47ea-8a47-097eaf4af3d6.png" width= "700px" />
+
+</details> 
+
 <details><summary>...</summary><br>
 
 
