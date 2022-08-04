@@ -130,6 +130,30 @@ BinaryOperator는 BiFunction의 하위타입 인터페이스이다
 
 </details> 
 
+<details><summary>8월 4일(목)</summary><br>
+
+### ArgumentResolver 적용 방법
+
+![image](https://user-images.githubusercontent.com/92678400/182920514-92863fb4-8b10-4a74-b149-f128a14ecad8.png)
+![image](https://user-images.githubusercontent.com/92678400/182921409-f6618425-a8ba-4e8d-8cf3-265e2193a871.png)
+<br><br>
+### Interceptor 적용 방법
+
+![image](https://user-images.githubusercontent.com/92678400/182921536-7f30ec4f-3eab-411d-9601-4a9a1938b442.png)
+
+<br><br>
+### Filter 적용 방법
+
+![image](https://user-images.githubusercontent.com/92678400/182921586-130b6559-df39-4e66-9803-d90f7bec2c6d.png)
+<br><br>
+> 위 세가지 모두 `WebMvcConfigurer`를 구현한 Configuration 클래스에서 아래와 같이 등록한다
+
+![image](https://user-images.githubusercontent.com/92678400/182921348-e9072fa0-737f-4f37-9f4d-5e55eae8851c.png)
+
+> 셋의 호출 순서는 1.Filter, 2.Interceptor, 3.ArgumentResolver 이다
+
+</details> 
+
 <details><summary>...</summary><br>
 
 
