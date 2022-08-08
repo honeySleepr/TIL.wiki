@@ -154,6 +154,41 @@ BinaryOperator는 BiFunction의 하위타입 인터페이스이다
 
 </details> 
 
+<details><summary>8월 8일(월)</summary><br>
+
+## 비트 연산
+### `|` (OR) 연산
+> 두 수를 이진수로 변환하여 비교했을 때, 같은 자리의 수가 하나라도 1이면 1, 둘 다 0 이면 0으로 변환한다 [비밀지도](https://school.programmers.co.kr/learn/courses/30/lessons/17681) 같은 문제에서 사용할 수 있다
+```java
+int a = 9;
+int b = 30;
+System.out.println(Integer.toBinaryString(a));
+System.out.println(Integer.toBinaryString(b));
+System.out.println(Integer.toBinaryString(a|b));
+
+//출력:
+1001
+11110
+11111
+```
+
+### `&` (AND) 연산
+> 같은 자리의 숫자가 둘 다 1인 경우에만 1, 그외에는 0으로 변환한다
+* `1001 & 11110`  -> 1000
+* `^` (XOR) 연산은 이와 반대로 두 수의 각 자리수가 다른 경우에만 1로 변환한다
+
+### `~` (NOT) 연산
+> 각 자리 수를 반대로 변환한다
+* `~1001` -> 0110
+
+### `>>`,`<<` (Shift) 연산
+> 이진수를 화살표 방향에 따라 오른쪽 또는 왼쪽으로 지정된 수 만큼 민다
+* `16<<1` : 10000 -> 100000 = 32
+* `16>>3` : 10000 -> 10 =  2
+
+
+</details> 
+
 <details><summary>...</summary><br>
 
 
