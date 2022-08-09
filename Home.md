@@ -191,7 +191,7 @@ System.out.println(Integer.toBinaryString(a|b));
 
 <details><summary>8월 9일(화)</summary><br>
 
-## Entity 클래스와 기본 생성자
+## JPA Entity 클래스와 기본 생성자
 ### 왜 기본 생성자가 필요한가?
 > JPA는 동적으로 객체를 생성하기 위해 Reflection API를 사용한다  
 > Reflection API는 객체의 기본생성자를 이용해 객체를 생성한다  
@@ -202,6 +202,8 @@ System.out.println(Integer.toBinaryString(a|b));
 
 ### 왜 private 접근제어자는 안되나
 > JPA에서 지연로딩을 사용할 때 만들어지는 **proxy 객체**는 해당 Entity 클래스를 **상속**한다. 그런데 상위 클래스인 Entity 클래스의 기본생성자가 **private**이면 상속이 불가능하기 때문이다!
+
+---
 
 ## stream.collect() (인자 3개)
 > ArrayList와 같은 컨테이너(?)를 stream 내부에서 생성하여 바로 요소들을 집어넣을 수 있는 최종 연산
