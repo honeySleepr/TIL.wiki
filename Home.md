@@ -189,6 +189,42 @@ System.out.println(Integer.toBinaryString(a|b));
 
 </details> 
 
+<details><summary>8월 9일(화)</summary><br>
+
+## Entity 클래스와 기본 생성자
+### 왜 기본 생성자가 필요한가?
+> JPA는 동적으로 객체를 생성하기 위해 Reflection API를 사용한다  
+> Reflection API는 객체의 기본생성자를 이용해 객체를 생성한다  
+> 즉, 기본 생성자가 없으면 Reflection API를 통해 객체를 생성하는 것이 불가능하고, 객체의 필드에 값을 매핑 하는 것 역시 불가능해지기 때문이다.
+
+* 하이버네이트 같은 구현체들은 바이트코드 조작 라이브러리 등을 이용해 Reflection을 사용하지 않고 우회해서 이 문제를 해결하기도 하는데, 완벽한 해결책도 아닐 뿐더러 상황에 따라 될때도 안될때도 있다. [김영한님 답변](https://www.inflearn.com/questions/105043)
+* JPA 스펙에서 **기본생성자는 필수**로 강제해두었기 때문에 지키도록 하자
+
+### 왜 private 접근제어자는 안되나
+> JPA에서 지연로딩을 사용할 때 만들어지는 **proxy 객체**는 해당 Entity 클래스를 **상속**한다. 그런데 상위 클래스인 Entity 클래스의 기본생성자가 **private**이면 상속이 불가능하기 때문이다!
+
+## stream.collect() (인자 3개)
+> ArrayList와 같은 컨테이너(?)를 stream 내부에서 생성하여 바로 요소들을 집어넣을 수 있는 최종 연산
+
+![04FF2AF2-1E31-4BFC-A1AC-F40308C42583](https://user-images.githubusercontent.com/92678400/183708956-e4ac0045-4cae-4848-bc3a-59da9ed5592f.png)
+
+```java
+String string = s.chars()
+    .boxed()
+    .sorted(Comparator.reverseOrder())
+    .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+    .toString();
+```
+	* **Supplier 인자** : StringBuilder를 생성한다  
+	* **첫번째 BiConsumer 인자** : Supplier에서 만든 컨테이너와 stream의 요소를 입력받아 어떻게 처리할지 정의한다  
+	저걸 풀어 쓰면 `(sb, integer) -> sb.append(integer)` 와 같다  
+	* **두번째 BiConsumer 인자** :  이전 BiConsumer에서 만들어진 결과들을 어떻게 합칠지 정의한다. `(sb, sb2) -> sb.append(sb2)` 와 같다  
+
+> 만약 StringBuilder 대신 예를 들어 ArrayList를 쓴다면 
+> `ArrayList::new`, `ArrayList::add`, `ArrayList::addAll` 가 된다
+
+</details> 
+
 <details><summary>...</summary><br>
 
 
