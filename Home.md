@@ -227,7 +227,31 @@ String string = s.chars()
 
 </details> 
 
-<details><summary>...</summary><br>
+<details><summary>8월 10일(수)</summary><br>
 
+## revert
+> 기존 커밋을 취소하는 커밋을 만든다
+> **reset 과 달리 revert 커밋이 생기지만 기존 커밋 히스토리를 건드리지 않는다**
+
+* `git revert HEAD~2`
+현재 HEAD에서 전전 커밋을 취소하는 커밋을 만든다. Commit Hash를 명시해도 된다
+
+* `git revert HEAD~2..` 
+HEAD~2 커밋 **이후로** 생긴 커밋들을 각각 revert 하는 커밋을 만든다 
+[image:0EFD840F-ECC5-4746-800C-C91183E57E8A-686-0000068E3F5ED072/52C1EA2F-5040-463B-B9E1-D51CCE069F82.png]
+	* test3 = HEAD 상태에서 `git revert HEAD~2..` 을 하면 test1은 revert에 포함되지 않는다
+
+* `git revert HEAD~3..HEAD~1`
+HEAD~3 다음 커밋 부터 HEAD~1 까지의 커밋을 revert 한다
+[image:E639370C-2B3F-4A36-B3E4-4EC1409A3044-686-0000068F5B001A37/6D28D3AA-AEF4-4717-A18B-A014F9A81288.png]
+	* test3 = HEAD 상태에서 `git revert HEAD~3..HEAD~1` 을 하면 test1, test2 커밋만 revert 된다
+
+* `git revert -n HEAD~3`
+`-n` 옵션을 붙여줌으로써 **하나의 revert 커밋으로 여러개의 커밋을 revert 시킨다** 단, 위 명령어 입력 후 git commit을 해줘야 revert 커밋이 만들어진다
+[image:5AACA038-D3AE-4970-B852-04CC8EB1CB3B-686-00000690DEFC9BE7/820EDB45-C231-40F6-B191-4BBB7963D441.png]
+
+</details> 
+
+<details><summary>...</summary><br>
 
 </details> 
