@@ -309,6 +309,9 @@ p1과 p2를 HashMap의 Key로 써도 같은 Key로 인식되지 않는다.
 	* `CascadeType.REMOVE`를 해놓은 경우 flush를 해도 **자식 엔티티가 삭제되지 않는다**(연관관계만 끊어진 것 뿐)  
 	* `orphanRemoval=true`를 해놓으면 flush 시에 연관관계가 끊긴 **자식 엔티티는 삭제된다**
 
+> 그렇기 때문에 부모 엔티티에서 자식 엔티티의 생명 주기를 완전히 관리하고자 한다면  
+`cascade = CascadeType.REMOVE`와 `orphanRemoval = true` 옵션을 둘다 붙여주면 되는 것이다
+
 </details> 
 <br>
 <details><summary>...</summary><br>
