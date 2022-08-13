@@ -153,7 +153,7 @@ BinaryOperator는 BiFunction의 하위타입 인터페이스이다
 > 셋의 호출 순서는 1.Filter, 2.Interceptor, 3.ArgumentResolver 이다
 
 </details> 
-
+<br>
 <details><summary>8월 8일(월)</summary><br>
 
 ## 비트 연산
@@ -291,6 +291,29 @@ p1과 p2를 HashMap의 Key로 써도 같은 Key로 인식되지 않는다.
 
 </details> 
 
+<details><summary>8월 12일(금)</summary><br>
+
+## JPA batch insert
+> ID 생성 전략을 **IDENTITY**로 사용할 경우 Hibernate가 batch insert를 아예 막아버리기 때문에 JPA를 이용해서는 batch insert가 불가능하다. 
+
+* 그 대안으로 **Spring Data JDBC**의 `batchUpdate()`를 활용할 수 있다 
+	* [Spring Data에서 Batch Insert 최적화](https://homoefficio.github.io/2020/01/25/Spring-Data%EC%97%90%EC%84%9C-Batch-Insert-%EC%B5%9C%EC%A0%81%ED%99%94/)
+	* [JdbcTemplate을 사용하여 batch insert 기능 구현](https://wave1994.tistory.com/160)
+
+> JDBC 다 까먹었다. 나중에 Batch Insert가 필요할 때 공부해봐야겠다
+
+## `cascade` 와 `orphanRemoval`
+> **cascade 설정을 REMOVE**로 해두는 것과 **orphanRemoval 옵션을 true**로 해두는 것의 차이점은?
+* **부모 엔티티 삭제** 시에는 둘다 같은 역할을 한다. 부모 삭제 시 그와 연관된 자식 엔티티들도 삭제된다
+* 부모 엔티티는 놔두고 **자식 엔티티만 제거** 한 경우에는 차이가 있다.  
+	* `CascadeType.REMOVE`를 해놓은 경우 flush를 해도 **자식 엔티티가 삭제되지 않는다**(연관관계만 끊어진 것 뿐)  
+	* `orphanRemoval=true`를 해놓으면 flush 시에 연관관계가 끊긴 **자식 엔티티는 삭제된다**
+
+</details> 
+<br>
+<details><summary>...</summary><br>
+
+</details> 
 <details><summary>...</summary><br>
 
 </details> 
