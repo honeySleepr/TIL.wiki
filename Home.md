@@ -385,7 +385,7 @@ public interface PracticeInterface {
 
 > **JPA**
 
-### QueryDsl 의존성
+## QueryDsl 의존성
 > 김영한님의 강의에 나왔던 plugin 을 사용하는 방식은 더이상 Gradle에서 업데이트 되고 있지 않아서 Annotation Processor를 사용하는 의존성을 사용하는게 권장된다고 한다  [링크](http://honeymon.io/tech/2020/07/09/gradle-annotation-processor-with-querydsl.html)
 
 * build.gradle
