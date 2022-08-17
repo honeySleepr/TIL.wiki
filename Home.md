@@ -381,6 +381,57 @@ public interface PracticeInterface {
 
 </details> 
 
+<details><summary>8월 17일(수)</summary><br>
+
+> **JPA**
+
+### QueryDsl 의존성
+> 김영한님의 강의에 나왔던 plugin 을 사용하는 방식은 더이상 Gradle에서 업데이트 되고 있지 않아서 Annotation Processor를 사용하는 의존성을 사용하는게 권장된다고 한다  [링크](http://honeymon.io/tech/2020/07/09/gradle-annotation-processor-with-querydsl.html)
+
+* build.gradle
+```
+dependencies {
+...
+// Querydsl
+implementation 'com.querydsl:querydsl-jpa'
+annotationProcessor "com.querydsl:querydsl-apt:${dependencyManagement.importedProperties['querydsl.version']}:jpa"
+annotationProcessor "jakarta.annotation:jakarta.annotation-api"
+annotationProcessor "jakarta.persistence:jakarta.persistence-api"
+}
+```
+
+* 기존 build.gradle에 있던 querydsl과 관련된 모든 설정을 걷어내고 `dependencies` 안에 위 네줄만 넣어주면 OK!
+
+## @Convert
+> `DB <-> Entity` 전환 시 필드 데이터를 변환해준다
+> [우아한형제들 기술블로그](https://techblog.woowahan.com/2600/)
+
+1. `DB <-> Entity` 변환이 필요한 엔티티의 필드에 `@Convert`를 붙여준다
+` @Convert(converter = MyConverter.class)`
+
+2. `AttributeConverter<ENUM, STRING>` 를 구현하는 MyConverter 클래스를 생성하고, 클래스에 `@Converter`를 붙여준다
+
+3. 메서드들을 오버라이딩 하여 변환할 값을 리턴하도록 한다
+```java
+@Converter
+public class MyConverter implements AttributeConverter<MyEnum, String> {
+
+	@Override // DB에 넣을 때는 String 으로 넣고
+	public String convertToDatabaseColumn(MyEnum myEnum){
+		return myEnum.get원하는값()
+	}
+
+	@Override // DB에서 Entity로 꺼낼때는 Enum으로 변환한다
+	public MyEnum convertToEntityAttribute(String code){
+		return MyEnum.코드값으로_ENUM_찾는_메서드(code)
+	}
+}
+```
+
+* Converter 클래스가 많아질 경우 `AbstractLegacyEnumAttributeConverter`를 구현하는 방식을 사용할 수도 있다(위에 우형블로그 링크 참조)
+
+</details> 
+
 <details><summary>...</summary><br>
 
 </details> 
