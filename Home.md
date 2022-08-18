@@ -493,7 +493,10 @@ private static int partition(int[] arr, int start, int end) {
 ```
 </details>
 
+---
+
 </details> 
+
 
 <details><summary>...</summary><br>
 
