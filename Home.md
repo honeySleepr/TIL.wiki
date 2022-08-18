@@ -432,6 +432,69 @@ public class MyConverter implements AttributeConverter<MyEnum, String> {
 
 </details> 
 
+<details><summary>8월 18일(목)</summary><br>
+
+## QuickSort
+
+* **전체 흐름**  
+
+ <img src="https://user-images.githubusercontent.com/92678400/185291366-372debde-a58d-4d9b-93c0-afe4a251a435.png" width="500px" />
+
+* **partition 작업**  
+
+ <img src="https://user-images.githubusercontent.com/92678400/185291375-6c247070-a120-402d-9910-e0421e40e11f.png" width="500px" />
+
+* **Java 코드**
+<details><summary><b>펼치기</b></summary><br>
+
+```java
+public static void main(String[] args) throws IOException {
+	  ...
+    quickSort(arr, 0, arr.length - 1);
+	  ...
+}
+
+private static void quickSort(int[] arr, int start, int end) {
+    int part2 = partition(arr, start, end); /* 오른쪽 파티션의 시작 인덱스를 구한다 */
+
+    /* part2 시작 위치와 start 간의 차이가 1이면 왼쪽 파티션의 크기는 1인 것이다. 이 경우에는 왼쪽 파티션은 더이상 작업을 할 필요가 없다.
+    그러므로 이 경우를 제외하고 재귀를 돌린다 */
+    if (part2 - start > 1) {
+        quickSort(arr, start, part2 - 1);
+    }
+    if (end - part2 > 0) {
+        quickSort(arr, part2, end);
+    }
+}
+
+/**
+ * <h2>파티션2의 시작 인덱스를 구한다</h2>
+ */
+private static int partition(int[] arr, int start, int end) {
+    int mid = arr[(start + end) / 2]; /* while문 안에서 mid 인덱스의 값이 바뀔 수 있기 때문에 while문 밖에서 값을 저장해둔다 */
+    while (start <= end) {
+        while (arr[start] < mid) {
+            start++;
+        }
+        while (arr[end] > mid) {
+            end--;
+        }
+        /* 여기서 조건을 안 걸어주면 arr[mid] 값이 swap 된 경우 정렬이 꼬일 수 있다 */
+        if (start <= end) {
+            int temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+            start++;
+            end--;
+        }
+    }
+    return start;
+}
+```
+</details>
+
+</details> 
+
 <details><summary>...</summary><br>
 
 </details> 
