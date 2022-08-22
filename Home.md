@@ -497,6 +497,63 @@ private static int partition(int[] arr, int start, int end) {
 
 </details> 
 
+<br>
+<details><summary>8월 22일(월)</summary><br>
+
+## MergeSort
+> 시간 복잡도: 평균, 최악 모두 **O(nlogn)**  
+> 실행 시 별도의 저장공간(temp[])을 필요로 한다
+
+* **전체 흐름**
+<img src="https://user-images.githubusercontent.com/92678400/185971938-3a6fd3c0-142c-42b2-aecf-5f7adffcd908.png" width=500px>
+
+* **Java 코드**
+<details><summary><b>펼치기</b></summary><br>
+
+```java
+public static void main(String[] args) throws IOException {
+	  ...
+    mergeSort(arr, temp, 0, arr.length - 1);
+	  ...
+}
+
+private static void mergeSort(int[] arr, int[] temp, int start, int end) {
+    if (start < end) { /* start == end 되면 재귀 return! */
+        int mid = (start + end) / 2;
+        mergeSort(arr, temp, start, mid);
+        mergeSort(arr, temp, mid + 1, end);
+        merge(arr, temp, start, mid, end);
+    }
+}
+
+private static void merge(int[] arr, int[] temp, int start, int mid, int end) {
+    for (int i = start; i <= end; i++) {
+        temp[i] = arr[i];
+    }
+    int part1 = start;
+    int part2 = mid + 1;
+    int index = start;
+    while (part1 <= mid && part2 <= end) {
+        if (temp[part1] <= temp[part2]) {
+            arr[index] = temp[part1];
+            part1++;
+        } else {
+            arr[index] = temp[part2];
+            part2++;
+        }
+        index++;
+    }
+    /* part1의 데이터가 남아있는 경우 그 값을 뒤에 붙여준다 */
+    /* part2의 데이터가 남아있는 경우에는 이미 arr에 해당 값이 들어가있으므로 놔두면 된다 */
+    for (int i = 0; i <= mid - part1; i++) {
+        arr[index + i] = temp[part1 + i];
+    }
+}
+```
+
+</details>
+
+</details> 
 
 <details><summary>...</summary><br>
 
