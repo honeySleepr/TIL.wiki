@@ -555,6 +555,47 @@ private static void merge(int[] arr, int[] temp, int start, int mid, int end) {
 
 </details> 
 
+<details><summary>8월 23일(화)</summary><br>
+
+## Auditing
+> 스프링 Data JPA를 활용하여 엔티티 생성/수정 시간 등을 자동으로 저장해준다
+> 등록자, 수정자 등의 정보도 자동으로 저장할 수 있다
+
+1. 스프링 부트 Application 실행 클래스에 `@EnableJpaAuditing`을 추가한다
+
+2. 엔티티를 생성하고 클래스에 다음 annotation 을 붙여준다  
+ `@EntityListeners(AuditingEntityListener.class)`
+	* 만약 공통 인자들을 묶어 상속하는 클래스로 사용할거라면 `@MappedSuperclass`도 붙여준다
+	* 상속 클래스로 사용할 경우 직접 인스턴스를 생성할 일이 없으므로 **추상클래스**로 만들어준다
+
+3. 적절한 필드에 @CreatedDate, @LastModifiedDate 등을 붙여준다
+```java
+@EntityListeners(AuditingEntityListener.class)
+@MappedSuperclass
+public abstract class BaseEntity {
+
+@CreatedDate
+@Column(updatable = false)
+private LocalDateTime createdDate;
+
+@LastModifiedDate
+private LocalDateTime lastModifiedDate;
+```
+
+* @CreatedBy, @LastModifiedBy 를 사용하려면  **AuditorAware**를 사용해야한다
+	
+4. 필요한 클래스에서 상속받아 사용한다
+
+> 참고: @Entity 클래스는 엔티티나 @MappedSuperclass로 지정한 클래스만 상속 가능하다
+
+## @JoinColumn
+> 외래키를 매핑할 때 사용한다. `다대일` 관계일때는 생략해도 된다
+
+* name 옵션의 역할은 매핑할 외래키의 이름을 지정해줄 뿐, 외래키로 사용할 대상(One 쪽의 PK)을 변경하지는 않는다.
+* `일대다` 단방향 관계일 때는 @JoinColumn을 꼭 사용해줘야한다. 그렇지 않으면 중간 테이블이 만들어진다. 하지만 애초에 **일대다 단방향 자체를 안쓰는게 좋다**!
+
+</details> 
+
 <details><summary>...</summary><br>
 
 </details> 
